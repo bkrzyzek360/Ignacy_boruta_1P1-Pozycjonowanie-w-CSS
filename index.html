@@ -1,0 +1,256 @@
+]<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Position – Przewodnik</title>
+ 
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+ 
+html{
+scroll-behavior:smooth;
+}
+ 
+body{
+font-family:Verdana, sans-serif;
+background:whitesmoke;
+color:black;
+}
+ 
+nav{
+background:darkblue;
+padding:20px;
+text-align:center;
+}
+ 
+nav a{
+color:white;
+text-decoration:none;
+margin:0 20px;
+font-weight:bold;
+}
+ 
+nav a:hover{
+color:yellow;
+}
+ 
+.hero{
+padding:100px 20px;
+text-align:center;
+background:lightblue;
+}
+ 
+.hero h1{
+font-size:42px;
+margin-bottom:20px;
+}
+ 
+.wrapper{
+width:80%;
+margin:60px auto;
+}
+ 
+.card{
+background:white;
+padding:40px;
+margin-bottom:50px;
+border-radius:10px;
+box-shadow:0 0 15px lightgray;
+position:relative;
+}
+ 
+.card h2{
+margin-bottom:15px;
+}
+ 
+.card p{
+margin-bottom:15px;
+line-height:1.6;
+}
+ 
+.demo{
+position:relative;
+height:180px;
+background:lightgray;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:20px;
+border-radius:6px;
+}
+ 
+.box{
+width:90px;
+height:90px;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+}
+ 
+.static{
+position:static;
+background:blue;
+}
+ 
+.relative{
+position:relative;
+left:30px;
+top:20px;
+background:green;
+}
+ 
+.absolute-container{
+position:relative;
+}
+ 
+.absolute{
+position:absolute;
+right:15px;
+top:15px;
+background:red;
+}
+ 
+.fixed{
+position:fixed;
+bottom:30px;
+left:30px;
+background:orange;
+}
+ 
+.sticky-container{
+height:250px;
+}
+ 
+.sticky{
+position:sticky;
+top:30px;
+background:purple;
+}
+ 
+.code{
+background:black;
+color:lime;
+padding:10px;
+margin-top:15px;
+font-family:monospace;
+border-radius:5px;
+}
+ 
+.top-link{
+display:block;
+margin-top:25px;
+text-align:right;
+}
+ 
+.top-link a{
+text-decoration:none;
+color:darkblue;
+font-weight:bold;
+}
+ 
+.top-link a:hover{
+color:red;
+}
+ 
+.scroll-top{
+position:fixed;
+right:30px;
+bottom:30px;
+background:black;
+color:white;
+padding:12px 18px;
+text-decoration:none;
+border-radius:6px;
+}
+</style>
+</head>
+ 
+<body id="top">
+ 
+<nav>
+<a href="#static">Static</a>
+<a href="#relative">Relative</a>
+<a href="#absolute">Absolute</a>
+<a href="#fixed">Fixed</a>
+<a href="#sticky">Sticky</a>
+</nav>
+ 
+<div class="hero">
+<h1>Pozycjonowanie elementów w CSS</h1>
+<p>Poznaj różne sposoby ustawiania elementów na stronie internetowej.</p>
+</div>
+ 
+<div class="wrapper">
+ 
+<div class="card" id="static">
+<h2>Position: static</h2>
+<p>Jest to wartość domyślna. Element znajduje się w naturalnym przepływie dokumentu i ustawiany jest zgodnie z kolejnością w kodzie HTML.</p>
+<p>Nie reaguje na właściwości top, left, right oraz bottom.</p>
+<div class="demo">
+<div class="box static">STATIC</div>
+</div>
+<div class="code">.static { position: static; }</div>
+<div class="top-link"><a href="#top">Do góry</a></div>
+</div>
+ 
+<div class="card" id="relative">
+<h2>Position: relative</h2>
+<p>Element pozostaje w przepływie dokumentu, ale można go przesunąć względem jego pierwotnej pozycji.</p>
+<p>Inne elementy zachowują swoje miejsce, tak jakby przesunięcie nie miało wpływu.</p>
+<div class="demo">
+<div class="box relative">RELATIVE</div>
+</div>
+<div class="code">.relative { position: relative; left:30px; top:20px; }</div>
+<div class="top-link"><a href="#top">Do góry</a></div>
+</div>
+ 
+<div class="card" id="absolute">
+<h2>Position: absolute</h2>
+<p>Element zostaje usunięty z normalnego przepływu dokumentu i pozycjonowany względem najbliższego przodka z ustawionym position innym niż static.</p>
+<p>Jeśli taki element nie istnieje, odnosi się do całej strony.</p>
+<div class="demo absolute-container">
+<div class="box absolute">ABSOLUTE</div>
+</div>
+<div class="code">.absolute { position: absolute; top:15px; right:15px; }</div>
+<div class="top-link"><a href="#top">Do góry</a></div>
+</div>
+ 
+<div class="card" id="fixed">
+<h2>Position: fixed</h2>
+<p>Element pozycjonowany względem okna przeglądarki. Nie zmienia swojego miejsca podczas przewijania strony.</p>
+<div class="demo">
+<div class="box">SCROLL</div>
+</div>
+<div class="code">.fixed { position: fixed; bottom:30px; left:30px; }</div>
+<div class="top-link"><a href="#top">Do góry</a></div>
+</div>
+ 
+<div class="card" id="sticky">
+<h2>Position: sticky</h2>
+<p>Element zachowuje się jak relative do momentu osiągnięcia określonej pozycji podczas przewijania.</p>
+<p>Po jej przekroczeniu działa jak fixed w obrębie swojego kontenera.</p>
+<div class="sticky-container">
+<div class="demo">
+<div class="box sticky">STICKY</div>
+</div>
+</div>
+<div class="code">.sticky { position: sticky; top:30px; }</div>
+<div class="top-link"><a href="#top">Do góry</a></div>
+</div>
+ 
+</div>
+ 
+<div class="box fixed">FIXED</div>
+ 
+<a href="#top" class="scroll-top">Do góry</a>
+ 
+</body>
+</html>
+ 
